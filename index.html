@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Trojan Express</title>
+
+<style>
+body {
+  font-family: Arial, sans-serif;
+  margin: 0;
+  background: #f6f6f6;
+}
+header {
+  background: #b11226;
+  color: white;
+  padding: 20px;
+  text-align: center;
+}
+section {
+  padding: 20px;
+}
+.menu-item {
+  background: white;
+  padding: 15px;
+  margin-bottom: 10px;
+  border-radius: 8px;
+}
+select, input, button {
+  width: 100%;
+  padding: 8px;
+  margin-top: 5px;
+}
+button {
+  background: #b11226;
+  color: white;
+  border: none;
+  cursor: pointer;
+}
+button:hover {
+  background: #8e0e1e;
+}
+.cart {
+  background: white;
+  padding: 15px;
+  border-radius: 8px;
+}
+.total {
+  font-weight: bold;
+  margin-top: 10px;
+}
+footer {
+  text-align: center;
+  font-size: 12px;
+  padding: 10px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>Trojan Express</h1>
+  <p>Fast snacks. Easy ordering. Delivered to your class.</p>
+</header>
+
+<section>
+  <h2>Order Details</h2>
+  <input id="name" placeholder="Your Name">
+  <input id="room" placeholder="Classroom / Teacher Name">
+  
+  <select id="delivery">
+    <option value="Pickup">Pickup</option>
+    <option value="Delivery">Delivery to Class</option>
+  </select>
+</section>
+
+<section>
+  <h2>Menu</h2>
+
+  <!-- Simple Drinks -->
+  <div class="menu-item">
+    <h3>Cold Drinks ($1.25)</h3>
+    <select id="coldDrink">
+      <option value="">Select Drink</option>
+      <option>Celsius</option>
+      <option>Coke</option>
+      <option>Dr Pepper</option>
+      <option>Sprite</option>
+      <option>Gatorade</option>
+      <option>Sparkling Ice</option>
+      <option>Water</option>
+      <option>Tea</option>
+    </select>
+    <input type="number" id="coldQty" min="1" placeholder="Quantity">
+    <button onclick="addCold()">Add</button>
+  </div>
+
+  <!-- Coffee -->
+  <div class="menu-item">
+    <h3>Coffee Drinks</h3>
+    <select id="coffeeType">
+      <option value="">Select Drink</option>
+      <option>Americano</option>
+      <option>Cappuccino</option>
+      <option>Espresso</option>
+      <option>Latte</option>
+      <option>Macchiato</option>
+      <option>Mocha</option>
+    </select>
+
+    <select id="coffeeSize">
+      <option value="">Size</option>
+      <option value="S">Small</option>
+      <option value="M">Medium</option>
+      <option value="L">Large</option>
+    </select>
+
+    <input type="number" id="coffeeQty" min="1" placeholder="Quantity">
+    <button onclick="addCoffee()">Add</button>
+  </div>
+</section>
+
+<section class="cart">
+  <h2>Your Order</h2>
+  <ul id="cart"></ul>
+  <p class="total" id="total">$0.00</p>
+
+  <!-- REPLACE THIS LINK WITH YOUR REVTRACK PAYMENT LINK -->
+  <a href="https://cfbisd.revtrak.net/hs/smith-hs/smith-hs-stb-trojan-expess/="_blank">
+    <button>Pay with RevTrack</button>
+  </a>
+</section>
+
+<footer>
+  Trojan Express • School Approved Ordering
+</footer>
+
+<script>
+let cart = [];
+let total = 0;
+
+const prices = {
+  cold: 1.25,
+  coffee: {
+    S: { Americano: 2.25, Cappuccino: 3.25, Espresso: 2.25, Latte: 3.25, Macchiato: 2.25, Mocha: 3.25 },
+    M: { Americano: 3.25, Cappuccino: 4.25, Espresso: 3.25, Latte: 4.25, Macchiato: 3.25, Mocha: 4.25 },
+    L: { Americano: 4.25, Cappuccino: 5.25, Espresso: 4.25, Latte: 5.25, Macchiato: 4.25, Mocha: 5.25 }
+  }
+};
+
+function addCold() {
+  let drink = coldDrink.value;
+  let qty = parseInt(coldQty.value);
+  if (!drink || !qty) return alert("Select drink and quantity");
+
+  let cost = qty * prices.cold;
+  cart.push(`${qty}x ${drink}`);
+  total += cost;
+  updateCart();
+}
+
+function addCoffee() {
+  let type = coffeeType.value;
+  let size = coffeeSize.value;
+  let qty = parseInt(coffeeQty.value);
+  if (!type || !size || !qty) return alert("Complete coffee selection");
+
+  let price = prices.coffee[size][type];
+  let cost = qty * price;
+  cart.push(`${qty}x ${size} ${type}`);
+  total += cost;
+  updateCart();
+}
+
+function updateCart() {
+  document.getElementById("cart").innerHTML = cart.map(i => `<li>${i}</li>`).join("");
+  document.getElementById("total").innerText = `$${total.toFixed(2)}`;
+}
+</script>
+
+</body>
+</html>
